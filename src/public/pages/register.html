@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crea tu cuenta en FastBite y empieza a disfrutar de tus comidas favoritas.">
+  <title>Crear Cuenta | FastBite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base/reset.css">
+  <link rel="stylesheet" href="../css/base/variables.css">
+  <link rel="stylesheet" href="../css/base/typography.css">
+  <link rel="stylesheet" href="../css/base/global.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/pages/login.css">
+  
+</head>
+<body class="auth-body">
+
+  <!-- ============ PANEL IZQUIERDO (branding) ============ -->
+  <aside class="auth-aside">
+    <div class="auth-aside__blob auth-aside__blob--1" aria-hidden="true"></div>
+    <div class="auth-aside__blob auth-aside__blob--2" aria-hidden="true"></div>
+
+    <div class="auth-aside__content">
+      <a href="../index.html" class="auth-aside__logo">
+        <span class="auth-aside__logo-icon">🍕</span>
+        <span class="auth-aside__logo-text">Fast<strong>Bite</strong></span>
+      </a>
+
+      <div class="auth-aside__hero">
+        <div class="auth-aside__floating auth-aside__floating--1" aria-hidden="true">🍔</div>
+        <div class="auth-aside__floating auth-aside__floating--2" aria-hidden="true">🍕</div>
+        <div class="auth-aside__floating auth-aside__floating--3" aria-hidden="true">🥟</div>
+
+        <h2 class="auth-aside__title">
+          Únete y descubre<br>un mundo de sabor.
+        </h2>
+        <p class="auth-aside__text">
+          Crea tu cuenta gratis y empieza a disfrutar de beneficios pensados para ti:
+          pedidos guardados, ofertas personalizadas y entregas sin complicaciones.
+        </p>
+
+        <ul class="auth-aside__benefits">
+          <li>
+            <span class="auth-aside__benefit-icon">⚡</span>
+            <span>Registro en menos de 1 minuto</span>
+          </li>
+          <li>
+            <span class="auth-aside__benefit-icon">🎁</span>
+            <span>Descuento de bienvenida en tu primer pedido</span>
+          </li>
+          <li>
+            <span class="auth-aside__benefit-icon">📦</span>
+            <span>Sigue tus pedidos en tiempo real</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="auth-aside__footer">
+        &copy; <span id="year"></span> FastBite. Todos los derechos reservados.
+      </p>
+    </div>
+  </aside>
+
+  <!-- ============ PANEL DERECHO (formulario) ============ -->
+  <main class="auth-main">
+    <div class="auth-card">
+      <a href="../index.html" class="auth-card__back">
+        <span aria-hidden="true">←</span> Volver al inicio
+      </a>
+
+      <div class="auth-card__header">
+        <h1 class="auth-card__title">Crea tu cuenta</h1>
+        <p class="auth-card__subtitle">Es rápido, fácil y gratis</p>
+      </div>
+
+      <!-- Formulario -->
+      <form class="auth-form" id="registerForm" method="POST">
+        <div class="form-group">
+          <label for="name" class="form-label">Nombre completo</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon" aria-hidden="true">👤</span>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="form-input form-input--icon"
+              placeholder="Tu nombre completo"
+              autocomplete="name"
+              minlength="2"
+              required
+            >
+          </div>
+          <span class="form-error" data-error-for="name"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Correo electrónico</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon" aria-hidden="true">✉️</span>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-input form-input--icon"
+              placeholder="tu@email.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+          <span class="form-error" data-error-for="email"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Contraseña</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon" aria-hidden="true">🔒</span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-input form-input--icon form-input--password"
+              placeholder="Crea una contraseña segura"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            >
+            <button
+              type="button"
+              class="form-toggle-password"
+              id="togglePassword"
+              aria-label="Mostrar contraseña"
+              aria-pressed="false"
+            >
+              👁️
+            </button>
+          </div>
+          <span class="form-error" data-error-for="password"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="country" class="form-label">País</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon" aria-hidden="true">🌎</span>
+            <select
+              id="country"
+              name="country"
+              class="form-input form-input--icon"
+              autocomplete="country"
+              required
+            >
+              <option value="" disabled selected>Selecciona tu país</option>
+              <option value="AR">Argentina</option>
+              <option value="BO">Bolivia</option>
+              <option value="CL">Chile</option>
+              <option value="CO">Colombia</option>
+              <option value="CR">Costa Rica</option>
+              <option value="CU">Cuba</option>
+              <option value="EC">Ecuador</option>
+              <option value="SV">El Salvador</option>
+              <option value="ES">España</option>
+              <option value="GT">Guatemala</option>
+              <option value="HN">Honduras</option>
+              <option value="MX">México</option>
+              <option value="NI">Nicaragua</option>
+              <option value="PA">Panamá</option>
+              <option value="PY">Paraguay</option>
+              <option value="PE">Perú</option>
+              <option value="DO">República Dominicana</option>
+              <option value="UY">Uruguay</option>
+              <option value="VE">Venezuela</option>
+            </select>
+          </div>
+          <span class="form-error" data-error-for="country"></span>
+        </div>
+
+        <div class="auth-form__options">
+          <label class="form-check">
+            <input type="checkbox" id="terms" name="terms" required>
+            <span>Acepto los <a href="#" class="form-link">Términos y Condiciones</a></span>
+          </label>
+          <span class="form-error" data-error-for="terms"></span>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--block" id="submitBtn">
+          Crear cuenta
+        </button>
+
+        <p class="form-success" id="registerSuccess" hidden>
+          ✅ ¡Cuenta creada con éxito! Redirigiendo...
+        </p>
+      </form>
+
+      <!-- Divisor -->
+      <div class="form-divider">o regístrate con</div>
+
+      <!-- Social login -->
+      <div class="auth-social">
+        <button type="button" class="auth-social__btn" aria-label="Registrarse con Google">
+          <span class="auth-social__icon">🔍</span>
+          <span>Google</span>
+        </button>
+        <button type="button" class="auth-social__btn" aria-label="Registrarse con Facebook">
+          <span class="auth-social__icon">📘</span>
+          <span>Facebook</span>
+        </button>
+      </div>
+
+      <!-- Login -->
+      <p class="auth-card__register">
+        ¿Ya tienes cuenta?
+        <a href="login.html" class="form-link">Inicia sesión</a>
+      </p>
+    </div>
+  </main>
+
+ 
+  <script src="../js/register.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+:root {
+  /* ---- Colores de marca ---- */
+  --color-primary:        #ff5a1f;
+  --color-primary-dark:   #e0470f;
+  --color-primary-light:  #ff7a45;
+  --color-secondary:      #1a1a2e;
+  --color-secondary-dark: #0f0f1a;
+  --color-accent:         #ffc93c;
+
+  /* ---- Neutros ---- */
+  --color-bg:             #ffffff;
+  --color-bg-alt:         #f7f7fb;
+  --color-bg-dark:        #14141f;
+  --color-surface:        #ffffff;
+  --color-border:         #e6e6ef;
+  --color-text:           #1a1a2e;
+  --color-text-muted:     #6b6b80;
+  --color-text-light:     #ffffff;
+
+  /* ---- Estados ---- */
+  --color-success:        #22c55e;
+  --color-error:          #ef4444;
+  --color-warning:        #f59e0b;
+
+  /* ---- TipografÃa ---- */
+  --font-family:          'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-xs:         0.75rem;   /* 12px */
+  --font-size-sm:         0.875rem;  /* 14px */
+  --font-size-base:       1rem;      /* 16px */
+  --font-size-lg:         1.125rem;  /* 18px */
+  --font-size-xl:         1.25rem;   /* 20px */
+  --font-size-2xl:        1.5rem;    /* 24px */
+  --font-size-3xl:        2rem;      /* 32px */
+  --font-size-4xl:        2.5rem;    /* 40px */
+  --font-size-5xl:        3.5rem;    /* 56px */
+
+  /* ---- Espaciados ---- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.5rem;
+  --space-6:  2rem;
+  --space-8:  3rem;
+  --space-10: 4rem;
+  --space-12: 5rem;
+
+  /* ---- Radios ---- */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+  --radius-full: 9999px;
+
+  /* ---- Sombras ---- */
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md:  0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-lg:  0 12px 32px rgba(0, 0, 0, 0.14);
+  --shadow-primary: 0 8px 24px rgba(255, 90, 31, 0.35);
+
+  /* ---- Transiciones ---- */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* ---- Layout ---- */
+  --container-max: 1200px;
+  --header-height: 76px;
+  --z-header: 1000;
+}
