@@ -19,16 +19,16 @@ registerForm.addEventListener('submit', (e) => {
   console.log('Datos listos para enviar:', data);
 
   // 4. Enviamos los datos al back en formato JSON
-  fetch('http://localhost:8080/user/register', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(data)
+fetch('/user/register', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(data)
+})
+  .then((res) => res.json())
+  .then((respuesta) => {
+    console.log('Respuesta del servidor:', respuesta);
   })
-    .then((res) => res.json())
-    .then((respuesta) => {
-      console.log('Respuesta del servidor:', respuesta);
-    })
-    .catch((err) => console.error(err));
-});
+  .catch((err) => console.error(err));
+  });

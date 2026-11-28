@@ -21,6 +21,6 @@ const app = require('./index.cjs');
 connectToMongoDB(DB_MONGO_ATLAS);
 
 // 2. Levantamos el servidor
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server is running on port http://localhost:${PORT}`);
 });
