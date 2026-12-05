@@ -4,6 +4,9 @@ const User = require('../model/userModel.cjs');
 // 2. importamos bcrypt para encriptar la contraseña
 const bcrypt = require('bcrypt');
 
+//importamos la funcion envir mail al usuario creado
+const { enviarMailUser } = require('../helpers/sendMail.cjs');
+
 const userRegister = async (req, res) => {
 
   console.log(req.body);
@@ -41,25 +44,24 @@ const userRegister = async (req, res) => {
 
 
 
-  //gurdamos el user en la base de datos
-
+  // Guardamos el user en la base de datos
   try {
-
     await newUser.save();
 
-    
-    res.json({message: 'Registro exitoso'});
+    // Envío de mail al user creado: orden correcto (name, email) y con await
+    const confirmMailUser = await enviarMailUser(newUser.name, newUser.email);
+
+    if (confirmMailUser) {
+      console.log('Mail enviado correctamente al usuario');
+    } else {
+      console.log('Error al enviar el mail al usuario');
+    }
+
+    res.json({ message: 'Usuario creado correctamente', user: newUser });
   } catch (err) {
     console.log(err);
-
-    res.json({ message: 'Registro exitoso' });
+    res.json({ message: 'Error al crear el usuario', error: err });
   }
+};
 
-}
-
-
-
-// exportamos los controladores
-module.exports = {
-  userRegister
-}
+module.exports = { userRegister };
