@@ -1,0 +1,394 @@
+/* ============================================
+   ERROR REGISTER PAGE - FastBite
+   ============================================ */
+
+.error-body {
+  min-height: 100vh;
+  background: var(--color-bg, #ffffff);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.error {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--space-10);
+  overflow: hidden;
+}
+
+/* ============================================
+   BLOBS DECORATIVOS (tono rojizo para error)
+   ============================================ */
+.error__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.30;
+  z-index: 0;
+  pointer-events: none;
+  animation: error-blob-float 12s ease-in-out infinite;
+}
+
+.error__blob--1 {
+  width: 420px;
+  height: 420px;
+  background: #EF4444; /* rojo error */
+  top: -120px;
+  left: -120px;
+}
+
+.error__blob--2 {
+  width: 360px;
+  height: 360px;
+  background: var(--color-primary, #FF5A1F);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -4s;
+}
+
+.error__blob--3 {
+  width: 280px;
+  height: 280px;
+  background: var(--color-secondary, #1F2937);
+  top: 40%;
+  right: 10%;
+  opacity: 0.12;
+  animation-delay: -8s;
+}
+
+@keyframes error-blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(30px, -30px) scale(1.08); }
+}
+
+/* ============================================
+   CONTENEDOR
+   ============================================ */
+.error__container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* ============================================
+   LOGO
+   ============================================ */
+.error__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--color-text, #1F2937);
+  text-decoration: none;
+  transition: transform var(--transition-fast, 0.2s);
+}
+
+.error__logo:hover {
+  transform: translateY(-2px);
+}
+
+.error__logo-icon {
+  font-size: 1.6rem;
+}
+
+.error__logo-text strong {
+  color: var(--color-primary, #FF5A1F);
+}
+
+/* ============================================
+   CARD PRINCIPAL
+   ============================================ */
+.error__card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: var(--radius-lg, 16px);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(31, 41, 55, 0.10);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  border-top: 4px solid #EF4444;
+  animation: error-card-in 0.5s ease-out;
+}
+
+@keyframes error-card-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   ICONO ANIMADO (shake sutil)
+   ============================================ */
+.error__icon {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin-inline: auto;
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(239, 68, 68, 0.10);
+  border-radius: 50%;
+  animation: error-shake 0.6s ease-in-out 0.2s 1;
+}
+
+.error__icon-emoji {
+  font-size: 2.4rem;
+}
+
+.error__icon-check {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EF4444;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.35);
+}
+
+@keyframes error-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px) rotate(-3deg); }
+  40%      { transform: translateX(8px) rotate(3deg); }
+  60%      { transform: translateX(-5px) rotate(-2deg); }
+  80%      { transform: translateX(5px) rotate(2deg); }
+}
+
+/* ============================================
+   BADGE (variante error)
+   ============================================ */
+.badge--error {
+  display: inline-block;
+  background: rgba(239, 68, 68, 0.12);
+  color: #DC2626;
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: 600;
+  padding: var(--space-1, 4px) var(--space-3, 12px);
+  border-radius: var(--radius-full, 9999px);
+  margin-bottom: var(--space-3);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ============================================
+   TÍTULO Y TEXTO
+   ============================================ */
+.error__title {
+  font-size: clamp(1.6rem, 4vw, var(--font-size-3xl, 2.25rem));
+  font-weight: 700;
+  color: var(--color-text, #1F2937);
+  margin-bottom: var(--space-3);
+  line-height: 1.2;
+}
+
+.error__text {
+  font-size: var(--font-size-base, 1rem);
+  color: var(--color-text-muted, #6B7280);
+  line-height: 1.7;
+  max-width: 480px;
+  margin-inline: auto;
+  margin-bottom: var(--space-5);
+}
+
+.error__text strong {
+  color: var(--color-text, #1F2937);
+  font-weight: 600;
+}
+
+/* ============================================
+   DETALLE DEL ERROR
+   ============================================ */
+.error__detail {
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px dashed rgba(239, 68, 68, 0.35);
+  border-radius: var(--radius-lg, 16px);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  text-align: left;
+}
+
+.error__detail-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #DC2626;
+  margin: 0 0 var(--space-1);
+}
+
+.error__detail-text {
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-text, #1F2937);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ============================================
+   PASOS / INFO
+   ============================================ */
+.error__steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: left;
+}
+
+.error__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-alt, #F3F4F6);
+  border-radius: var(--radius-lg, 16px);
+  border-left: 3px solid #EF4444;
+  transition: transform var(--transition-fast, 0.2s),
+              box-shadow var(--transition-fast, 0.2s);
+}
+
+.error__step:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 14px rgba(31, 41, 55, 0.08);
+}
+
+.error__step-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.error__step strong {
+  display: block;
+  font-size: var(--font-size-base, 1rem);
+  color: var(--color-text, #1F2937);
+  margin-bottom: 2px;
+}
+
+.error__step p {
+  margin: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-text-muted, #6B7280);
+  line-height: 1.5;
+}
+
+/* ============================================
+   ACCIONES
+   ============================================ */
+.error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+/* ============================================
+   SUGERENCIAS
+   ============================================ */
+.error__suggestions {
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(31, 41, 55, 0.08);
+}
+
+.error__suggestions-title {
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: 600;
+  color: var(--color-text-muted, #6B7280);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.error__suggestions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.error__suggestions-list a {
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-primary, #FF5A1F);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition-fast, 0.2s);
+}
+
+.error__suggestions-list a:hover {
+  color: var(--color-primary-dark, #e04a12);
+  text-decoration: underline;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.error__footer {
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-text-muted, #6B7280);
+  text-align: center;
+  margin: 0;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 600px) {
+  .error__card {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .error__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .error__actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .error__icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .error__icon-emoji {
+    font-size: 2rem;
+  }
+}
+
+/* ============================================
+   PREFERS-REDUCED-MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .error__blob,
+  .error__icon,
+  .error__card {
+    animation: none !important;
+  }
+}

@@ -4,6 +4,8 @@ const mongoose = require('mongoose');
 const userSchema = new mongoose.Schema({
   name: { 
     type: String, 
+    minlength: 3,
+    maxlength: 30,
     required: true 
   },
   email: { 
@@ -12,6 +14,8 @@ const userSchema = new mongoose.Schema({
   },
   password: { 
     type: String,
+    minlength: 6,
+    maxlength: 12,
     required: true
   },
   country: { 

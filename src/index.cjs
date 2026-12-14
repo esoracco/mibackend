@@ -13,14 +13,9 @@ const app = express();
 
 //3. Middleware
 //3.1 Front
-const publicPath = path.join(__dirname, 'public');
-console.log('Ruta buscada:', publicPath);
-console.log('Existe public?:', fs.existsSync(publicPath));
-if (fs.existsSync(publicPath)) {
-  console.log('Contenido de public:', fs.readdirSync(publicPath));
-}
+app.use(express.static(path.join(__dirname, 'public')));
+app.use('/pages', express.static(path.join(__dirname, 'public/pages')));
 
-app.use(express.static(publicPath));
 
 //3.2 Back
 app.use(express.urlencoded({ extended: true }));

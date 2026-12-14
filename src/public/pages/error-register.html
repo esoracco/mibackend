@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="No pudimos completar tu registro en FastBite.">
+  <title>Error en el registro | FastBite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base/reset.css">
+  <link rel="stylesheet" href="../css/base/variables.css">
+  <link rel="stylesheet" href="../css/base/typography.css">
+  <link rel="stylesheet" href="../css/base/global.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/pages/error-register.css">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="error-body">
+
+  <main class="error">
+
+    <!-- Círculos decorativos de fondo -->
+    <div class="error__blob error__blob--1" aria-hidden="true"></div>
+    <div class="error__blob error__blob--2" aria-hidden="true"></div>
+    <div class="error__blob error__blob--3" aria-hidden="true"></div>
+
+    <div class="error__container">
+
+      <a href="../index.html" class="error__logo">
+        <span class="error__logo-icon">🍕</span>
+        <span class="error__logo-text">Fast<strong>Bite</strong></span>
+      </a>
+
+      <div class="error__card" role="alert">
+
+        <!-- Icono de error -->
+        <div class="error__icon" aria-hidden="true">
+          <span class="error__icon-emoji" id="errorEmoji">😕</span>
+          <span class="error__icon-check" id="errorCheck">!</span>
+        </div>
+
+        <span class="badge badge--error" id="errorBadge">Registro no completado</span>
+
+        <h1 class="error__title" id="errorTitle">No pudimos crear tu cuenta</h1>
+
+        <p class="error__text" id="errorText">
+          Ocurrió un problema al procesar tu registro. Revisá los datos e intentá nuevamente.
+        </p>
+
+        <!-- Card de detalle del error -->
+        <div class="error__detail" id="errorDetail" hidden>
+          <p class="error__detail-label">Detalle</p>
+          <p class="error__detail-text" id="errorDetailText"></p>
+        </div>
+
+        <!-- Pasos sugeridos -->
+        <ul class="error__steps" id="errorSteps">
+          <li class="error__step">
+            <span class="error__step-icon">🔐</span>
+            <div>
+              <strong>¿Ya tenés cuenta?</strong>
+              <p>Iniciá sesión con tu email y contraseña.</p>
+            </div>
+          </li>
+          <li class="error__step">
+            <span class="error__step-icon">📧</span>
+            <div>
+              <strong>¿Olvidaste tu contraseña?</strong>
+              <p>Recuperá el acceso desde la pantalla de login.</p>
+            </div>
+          </li>
+          <li class="error__step">
+            <span class="error__step-icon">🛠️</span>
+            <div>
+              <strong>¿Otro problema?</strong>
+              <p>Escribinos y te ayudamos a resolverlo.</p>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Acciones -->
+        <div class="error__actions">
+          <a href="register.html" class="btn btn--primary btn--lg" id="retryBtn">
+            🔄 Intentar de nuevo
+          </a>
+          <a href="login.html" class="btn btn--outline btn--lg">
+            🔐 Ir a iniciar sesión
+          </a>
+        </div>
+
+        <!-- Links de apoyo -->
+        <div class="error__suggestions">
+          <p class="error__suggestions-title">¿Necesitás ayuda?</p>
+          <ul class="error__suggestions-list">
+            <li><a href="contact.html">Contacto</a></li>
+            <li><a href="about.html">Sobre nosotros</a></li>
+            <li><a href="../index.html">Volver al inicio</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <p class="error__footer">
+        © <span id="year"></span> FastBite · Comida rápida, sin vueltas.
+      </p>
+
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Leer el motivo del error desde la URL
+    const params = new URLSearchParams(window.location.search);
+    const reason = params.get('reason') || 'generic';
+    const email  = params.get('email') || '';
+
+    const titleEl  = document.getElementById('errorTitle');
+    const textEl   = document.getElementById('errorText');
+    const badgeEl  = document.getElementById('errorBadge');
+    const emojiEl  = document.getElementById('errorEmoji');
+    const detailEl = document.getElementById('errorDetail');
+    const detailTx = document.getElementById('errorDetailText');
+
+    const mensajes = {
+      email_exists: {
+        emoji: '📧',
+        badge: 'Email ya registrado',
+        title: 'Ese email ya está en uso',
+        text: email
+          ? `Ya existe una cuenta registrada con <strong>${escapeHtml(email)}</strong>.`
+          : 'Ya existe una cuenta registrada con ese email.',
+        detail: 'Podés iniciar sesión con ese email o recuperar tu contraseña si la olvidaste.',
+      },
+      invalid_data: {
+        emoji: '⚠️',
+        badge: 'Datos inválidos',
+        title: 'Revisá los datos del formulario',
+        text: 'Algunos campos no son válidos. Verificá el email, la contraseña y aceptá los términos.',
+        detail: 'La contraseña debe tener al menos 8 caracteres y el email un formato válido.',
+      },
+      mail_failed: {
+        emoji: '✉️',
+        badge: 'Error de envío',
+        title: 'No pudimos enviarte el email',
+        text: 'Tu cuenta fue creada pero no pudimos enviar el correo de confirmación.',
+        detail: 'Contactá a soporte para que verifiquemos tu cuenta manualmente.',
+      },
+      generic: {
+        emoji: '😕',
+        badge: 'Registro no completado',
+        title: 'No pudimos crear tu cuenta',
+        text: 'Ocurrió un problema al procesar tu registro. Intentá de nuevo en unos minutos.',
+        detail: null,
+      },
+    };
+
+    const cfg = mensajes[reason] || mensajes.generic;
+
+    emojiEl.textContent  = cfg.emoji;
+    badgeEl.textContent  = cfg.badge;
+    titleEl.textContent  = cfg.title;
+    textEl.innerHTML     = cfg.text;
+
+    if (cfg.detail) {
+      detailTx.textContent = cfg.detail;
+      detailEl.hidden = false;
+    }
+
+    // Sanitizar para evitar XSS al inyectar el email en el DOM
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>

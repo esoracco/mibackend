@@ -1,6 +1,6 @@
 /* ============================================
    BOTONES
-   ============================================ /
+   ============================================ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -24,7 +24,7 @@
 
 .btn:active { transform: scale(0.97); }
 
-/ Variantes /
+/* Variantes */
 .btn--primary {
   background: var(--color-primary);
   color: var(--color-text-light);
@@ -57,7 +57,7 @@
   background: rgba(255, 90, 31, 0.08);
 }
 
-/ Tamaños */
+/* Tamaños */
 .btn--lg {
   padding: var(--space-4) var(--space-6);
   font-size: var(--font-size-lg);
